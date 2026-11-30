@@ -18,7 +18,7 @@
 2. 08_development_handoff/DEVELOPMENT_GUIDE.md（资料使用方法）
 3. 08_development_handoff/ACCEPTANCE_CRITERIA.md（验收标准）
 4. MASTER_INDEX.json（21 个真实页面，唯一页面清单）
-5. 03_interactions/interactions.json（90 条真实交互，唯一交互数据源）
+5. 03_interactions/interactions.json（107 条真实交互，唯一交互数据源）
 6. 01_architecture/routes.json + page_graph.json + PAGE_RELATIONSHIPS.md（路由）
 7. 05_design_system/components.json（组件 C001-C010）
 8. 04_flows/FLOW_INDEX.md + business_flows.json + blocked_flows.md（流程与阻塞）

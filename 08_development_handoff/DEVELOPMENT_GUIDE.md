@@ -27,7 +27,7 @@
 
 ## 2. 如何查交互
 
-1. 唯一数据源：`03_interactions/interactions.json`（90 条）。
+1. 唯一数据源：`03_interactions/interactions.json`（107 条）。
 2. 字段含义：`id`、`page`、`name`、`type`（单击/输入/滑动）、`cond`（触发条件）、`result`（结果）、`target`（目标 page_id）、`verified`（是否验证）、`bounds`（热区，`[left,top][right,bottom]`）。
 3. 按页面过滤：`[i for i in interactions if i['page']=='P0002']`。
 4. 页面视角：读 `02_pages/<页面>/PAGE_SPEC.md` 第 5 节「交互清单」，已按页面整理好。

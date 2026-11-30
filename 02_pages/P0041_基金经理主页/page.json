@@ -1,0 +1,46 @@
+{
+  "id": "P0041",
+  "name": "基金经理主页",
+  "module": "基金",
+  "level": 4,
+  "type": "WebView (CommonWebActivity)",
+  "entry": "基金详情-档案Tab-基金经理头像/姓名",
+  "login_required": false,
+  "status": "captured",
+  "priority": "P0",
+  "description": "基金经理主页 H5（样本：荣膺，华夏基金数量投资部总监）：顶部背景图、头像、姓名、职务、关注按钮、IP属地、现任所有基金资产总规模（1382.63亿元）、投资人数（348.9万）、个人简介（可展开）、Tab（动态/在管基金31）、在管基金列表（名称/代码/类型/涨跌幅）。",
+  "spec": "PAGE_SPEC.md",
+  "files": {
+    "screenshots": [
+      "02_pages/P0041_基金经理主页/screenshots/P0041_基金经理主页_default_001.png"
+    ],
+    "states": [
+      "02_pages/P0041_基金经理主页/states/P0041_基金经理主页_scroll_001.png"
+    ],
+    "annotations": [],
+    "recordings": [],
+    "xml": [
+      "02_pages/P0041_基金经理主页/screenshots/P0041_基金经理主页_default_001.xml",
+      "02_pages/P0041_基金经理主页/states/P0041_基金经理主页_scroll_001.xml"
+    ]
+  },
+  "states": [
+    "default",
+    "scroll"
+  ],
+  "components": [
+    "C006",
+    "C009",
+    "C010"
+  ],
+  "source": "P0034",
+  "targets": [
+    "P0004"
+  ],
+  "interactions": [
+    "P0041-I001",
+    "P0041-I002",
+    "P0041-I003",
+    "P0041-I004"
+  ]
+}

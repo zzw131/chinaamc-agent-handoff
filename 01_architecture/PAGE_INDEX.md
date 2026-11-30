@@ -23,6 +23,8 @@
 | P0033 | 注册 | 账户 | 2 | 原生 Activity (FLAG_SECURE) | captured_partial | 否 | 02_pages/P0033_注册/PAGE_SPEC.md |
 | P0035 | 找回密码 | 账户 | 2 | 原生 Activity (FLAG_SECURE) | captured_partial | 否 | 02_pages/P0035_找回密码/PAGE_SPEC.md |
 | P0037 | 稳健理财H5 | 活动 | 2 | WebView (CommonWebActivity) | captured | 否 | 02_pages/P0037_稳健理财H5/PAGE_SPEC.md |
+| P0034 | 基金详情 | 基金 | 3 | WebView (CommonWebActivity) | captured | 否 | 02_pages/P0034_基金详情/PAGE_SPEC.md |
+| P0041 | 基金经理主页 | 基金 | 4 | WebView (CommonWebActivity) | captured | 否 | 02_pages/P0041_基金经理主页/PAGE_SPEC.md |
 
 ## 待处理/阻塞页面
 
@@ -43,7 +45,7 @@
 | B0029 | 银行卡管理 | blocked | 需登录+实名，未验证 |
 | B0030 | 长辈模式（旧编号） | duplicate | 已采集，见 PAGES P0031 |
 | B0031 | 消息推送/个性化设置（旧编号） | duplicate | 已采集为 P0032 |
-| P0034 | 基金详情 | blocked | 需登录账号，涉及真实资金展示，未验证 |
+| P0034 | 基金详情（旧标记） | duplicate | 原判需登录 blocked；2026-11-30 实测从搜索结果点击基金名称可无登录进入完整 H5 详情，已采集，见 PAGES P0034 |
 | P0036 | 基金购买/赎回/转换/定投流程 | blocked | 需登录+实名+风测，涉及真实资金，按安全边界停止 |
 | P0038 | 实名认证/开户/风险测评 | blocked | 需真实身份信息，按安全边界停止，不得虚构 |
 | P0039 | 持仓/收益/交易记录（登录后） | blocked | 需登录，未验证 |

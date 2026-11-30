@@ -7,7 +7,7 @@
 
 ## 最新管家设计任务
 
-涉及首页或「管家」画板还原时，先读 [设计交接](design/guanjia/README.md)、[还原提示词](design/guanjia/AI-STUDIO-PROMPT.md) 和 [设计清单](design/guanjia/design-manifest.json)。设计清单给出本轮 33 张 Figma 画板及状态；下文 21 页、1080×2400 和实测交互约束用于 v7.0.2 的采集资料。
+涉及首页或「管家」画板还原时，先读 [设计交接](design/guanjia/README.md)、[还原提示词](design/guanjia/AI-STUDIO-PROMPT.md) 和 [设计清单](design/guanjia/design-manifest.json)。设计清单给出本轮 33 张 Figma 画板及状态；下文 23 页、1080×2400 和实测交互约束用于 v7.0.2 的采集资料。
 
 - P0002 首页当前视觉基准为 [Figma 首页原稿](design/guanjia/references/screens/home-and-follow/P0002-home.png)，尺寸 750×3540。界面文字、导航、入口、版式和滚动顺序按新稿。经理形象及首页图标一律使用 [固定素材清单](design/guanjia/assets/ui/asset-manifest.json) 的 PNG，保留显示尺寸及状态。首页快捷入口按清单的 `home_shortcuts_current.page_order` 实现三页共 12 项，数量为 5 / 5 / 2。
 - 其他有 Figma 设计依据的管家页面与状态按设计清单复现。实机截图、XML 与已验证交互用来查采集时的行为及补充未覆盖的页面。实测坐标属于原实机截图。只有触发控件在新稿中仍存在且含义一致时，才沿用对应行为。
@@ -44,7 +44,7 @@
 
 ## 2. 数据字段速查
 
-**interactions.json**（90 条，唯一交互源）
+**interactions.json**（107 条，唯一交互源）
 ```
 id          P0002-I007 格式（页面ID-I三位序号）
 page        所属页面 ID，关联 MASTER_INDEX.pages[].id
@@ -76,11 +76,11 @@ FLAG_SECURE 页面（P0004 登录 / P0033 注册 / P0035 找回密码）**无可
 
 ## 4. 页面状态与实现边界
 
-**已实现范围**：`MASTER_INDEX.pages` 共 21 页，其中 18 页 `captured`、3 页 `captured_partial`（FLAG_SECURE）。
+**已实现范围**：`MASTER_INDEX.pages` 共 23 页，其中 20 页 `captured`、3 页 `captured_partial`（FLAG_SECURE）。新增 `P0034` 基金详情（只读 H5 区）与 `P0041` 基金经理主页。
 
-**不实现**：`pending_pages` 中 10 个 `blocked` + 3 个 `pending`（基金详情、自选、交易、持仓、实名、风测、银行卡等）。
+**不实现**：`pending_pages` 中约 10 个 `blocked` + 3 个 `pending`（自选、交易、持仓、实名、风测、银行卡等）。注意：`P0034` 已从 blocked 升级为 captured（从搜索结果点基金名可无登录进入只读详情区），仅买入/申购下单仍需拦截。
 
-**已验证交互仅 42/90**：其余 48 项按合理默认实现但须标注未验证。不要因为交互 ID 存在就认为行为已被确认。
+**已验证交互 53/107**：其余 54 项按合理默认实现但须标注未验证。不要因为交互 ID 存在就认为行为已被确认。
 
 **流程**：`04_flows/` 有 7 个已观察流程（F001–F007）+ 12 个阻塞流程（B001–B012）。只实现 F001–F007 主路径；阻塞流程仅做入口提示。
 
@@ -89,8 +89,8 @@ FLAG_SECURE 页面（P0004 登录 / P0033 注册 / P0035 找回密码）**无可
 ## 5. 验收
 
 按 `08_development_handoff/ACCEPTANCE_CRITERIA.md` 逐项自查。核心：
-- 21 页页面 ID / 名称严格一致。
-- 42 条已验证交互的目标页面 / 结果严格一致。
+- 23 页页面 ID / 名称严格一致。
+- 53 条已验证交互的目标页面 / 结果严格一致。
 - 涨跌色用中国习惯（涨红跌绿）。
 - 每页固定区/滚动区/吸顶/悬浮行为与 `PAGE_SPEC.md` 第 3 节一致。
 - 未验证项显式标注，不冒充已还原。

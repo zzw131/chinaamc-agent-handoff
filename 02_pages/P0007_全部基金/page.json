@@ -14,13 +14,20 @@
     "screenshots": [
       "02_pages/P0007_全部基金/screenshots/P0007_全部基金_default_001.png"
     ],
-    "states": [],
+    "states": [
+      "02_pages/P0007_全部基金/states/P0007_基金筛选_已选指标面板_001.png",
+      "02_pages/P0007_全部基金/states/P0007_基金筛选_目标筛选_001.png",
+      "02_pages/P0007_全部基金/states/P0007_基金筛选_经典筛选_001.png"
+    ],
     "annotations": [
       "02_pages/P0007_全部基金/annotations/P0007_交互标注_default_001.png"
     ],
     "recordings": [],
     "xml": [
-      "02_pages/P0007_全部基金/screenshots/P0007_全部基金_default_001.xml"
+      "02_pages/P0007_全部基金/screenshots/P0007_全部基金_default_001.xml",
+      "02_pages/P0007_全部基金/states/P0007_基金筛选_已选指标面板_001.xml",
+      "02_pages/P0007_全部基金/states/P0007_基金筛选_目标筛选_001.xml",
+      "02_pages/P0007_全部基金/states/P0007_基金筛选_经典筛选_001.xml"
     ]
   },
   "states": [
@@ -41,6 +48,9 @@
     "P0007-I002",
     "P0007-I003",
     "P0007-I004",
-    "P0007-I005"
+    "P0007-I005",
+    "P0007-I006",
+    "P0007-I007",
+    "P0007-I008"
   ]
 }
