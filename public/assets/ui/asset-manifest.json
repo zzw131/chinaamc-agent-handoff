@@ -1,0 +1,827 @@
+{
+  "screen": "P0002 首页",
+  "reference_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=1451-139",
+  "reference_image": "../../references/screens/home-and-follow/P0002-home.png",
+  "frame_px": [
+    750,
+    3540
+  ],
+  "viewport_css_px": 375,
+  "relative_files_from": "assets/ui",
+  "assets": [
+    {
+      "id": "manager-home",
+      "label": "首页经理形象",
+      "group": "character",
+      "file": "characters/manager-home@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1829",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        301,
+        419
+      ],
+      "frame_box_px": [
+        68,
+        259,
+        75.23,
+        104.6
+      ],
+      "display_css_px_at_375": [
+        37.62,
+        52.3
+      ],
+      "sha256": "36d8dbda10b583265d8ed954775b46b126aef618eb8061d9061f043e07556d34",
+      "note": "直接按原稿宽高比显示，保留图层自身的上下和左右留白。"
+    },
+    {
+      "id": "all-funds",
+      "label": "全部基金",
+      "group": "shortcut",
+      "file": "icons/shortcuts/all-funds@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1847",
+      "method": "imagegen_bitmap_restoration_matched_to_original",
+      "png_px": [
+        280,
+        280
+      ],
+      "frame_box_px": [
+        46,
+        123,
+        70,
+        70
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "34919dcc4fca3f5bc93efd686de4b02dada720f1ef69c47775791a52d4c6b38d",
+      "note": "包含白色圆角底板，入口文字为原生文本。"
+    },
+    {
+      "id": "watchlist",
+      "label": "我的自选",
+      "group": "shortcut",
+      "file": "icons/shortcuts/watchlist@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1847",
+      "method": "imagegen_bitmap_restoration_matched_to_original",
+      "png_px": [
+        280,
+        280
+      ],
+      "frame_box_px": [
+        193,
+        123,
+        70,
+        70
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "83e1de601aca8e4f916424aad81d9841f7b4811af18d471d5627967e85c91ff7",
+      "note": "包含白色圆角底板，入口文字为原生文本。"
+    },
+    {
+      "id": "cash-management",
+      "label": "活期通",
+      "group": "shortcut",
+      "file": "icons/shortcuts/cash-management@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1847",
+      "method": "approved_bitmap_extract_4x",
+      "png_px": [
+        280,
+        280
+      ],
+      "frame_box_px": [
+        340,
+        123,
+        70,
+        70
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "42947f53597bd64d4b75563c97902e7186a633e94d125c39879b4b13c43d3225",
+      "note": "保留原稿中文字标形状。"
+    },
+    {
+      "id": "family-account",
+      "label": "亲子账户",
+      "group": "shortcut",
+      "file": "icons/shortcuts/family-account@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1847",
+      "method": "imagegen_bitmap_restoration_matched_to_original",
+      "png_px": [
+        280,
+        280
+      ],
+      "frame_box_px": [
+        487,
+        123,
+        70,
+        70
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "8026acaccc1cf98be33c7943954320c547a70319c6b7b427c778d8ff6f90ae98",
+      "note": "包含白色圆角底板，入口文字为原生文本。"
+    },
+    {
+      "id": "rewards",
+      "label": "积分兑好礼",
+      "group": "shortcut",
+      "file": "icons/shortcuts/rewards@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1847",
+      "method": "imagegen_bitmap_restoration_matched_to_original",
+      "png_px": [
+        280,
+        280
+      ],
+      "frame_box_px": [
+        633,
+        123,
+        70,
+        70
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "3af04170d8d5c9bcd9a061b008abdbeccfc9617a8016d398a67dcd21fcf91b24",
+      "note": "包含白色圆角底板，入口文字为原生文本。"
+    },
+    {
+      "id": "message-button",
+      "label": "消息（含红点与圆底）",
+      "group": "header",
+      "file": "icons/header/message-button@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1847",
+      "method": "approved_bitmap_extract_4x",
+      "png_px": [
+        240,
+        240
+      ],
+      "frame_box_px": [
+        26,
+        27,
+        60,
+        60
+      ],
+      "display_css_px_at_375": [
+        30,
+        30
+      ],
+      "sha256": "8642ed1d6b99c4568d4ec5558ca6c5a7249e7990efee9f3d5d07c24c3b4273db",
+      "note": "保留圆底和红点，额外消息状态以原稿为准。"
+    },
+    {
+      "id": "search-glyph",
+      "label": "搜索放大镜",
+      "group": "header",
+      "file": "icons/header/search-glyph@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1847",
+      "method": "approved_bitmap_extract_4x",
+      "png_px": [
+        120,
+        120
+      ],
+      "frame_box_px": [
+        683,
+        42,
+        30,
+        30
+      ],
+      "display_css_px_at_375": [
+        15,
+        15
+      ],
+      "sha256": "c9c717b0e2599ea56c13b6ea5de81b652b3be428f6bb1b47c89417ba9ed18f6d",
+      "note": "白色透明图标，用于原稿红色搜索栏。"
+    },
+    {
+      "id": "home-active",
+      "label": "首页（选中）",
+      "group": "navbar",
+      "file": "icons/navbar/home-active@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=I1451-310%3B0-17783",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        160,
+        160
+      ],
+      "frame_box_px": [
+        58,
+        3398,
+        40,
+        40
+      ],
+      "display_css_px_at_375": [
+        20,
+        20
+      ],
+      "sha256": "f801e26c43cc6e7564b43216ca51cd60773e7bf1f88faa638903ac62461423e4"
+    },
+    {
+      "id": "valuation-inactive",
+      "label": "行情估值（未选）",
+      "group": "navbar",
+      "file": "icons/navbar/valuation-inactive@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=I1451-310%3B0-17789",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        160,
+        160
+      ],
+      "frame_box_px": [
+        204,
+        3398,
+        40,
+        40
+      ],
+      "display_css_px_at_375": [
+        20,
+        20
+      ],
+      "sha256": "b46e4c7e98391681657eebc0dbf333969850c11f0216e60b2535128ce2ee9023"
+    },
+    {
+      "id": "assets-inactive",
+      "label": "资产（未选）",
+      "group": "navbar",
+      "file": "icons/navbar/assets-inactive@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=I1451-310%3B0-17790",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        160,
+        160
+      ],
+      "frame_box_px": [
+        356,
+        3398,
+        40,
+        40
+      ],
+      "display_css_px_at_375": [
+        20,
+        20
+      ],
+      "sha256": "ebd3036c48018cc3483d89612b18129de7917986176e9f467f3bbcf17a1540d8"
+    },
+    {
+      "id": "content-inactive",
+      "label": "有料（未选）",
+      "group": "navbar",
+      "file": "icons/navbar/content-inactive@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=I1451-310%3B0-17791",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        160,
+        160
+      ],
+      "frame_box_px": [
+        504,
+        3398,
+        40,
+        40
+      ],
+      "display_css_px_at_375": [
+        20,
+        20
+      ],
+      "sha256": "a9810a06dc18ed5bac899a22e5800ba7af13f291932010d040faaf7ad8c56b44"
+    },
+    {
+      "id": "profile-inactive",
+      "label": "我的（未选）",
+      "group": "navbar",
+      "file": "icons/navbar/profile-inactive@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=I1451-310%3B0-17792",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        160,
+        160
+      ],
+      "frame_box_px": [
+        654,
+        3398,
+        40,
+        40
+      ],
+      "display_css_px_at_375": [
+        20,
+        20
+      ],
+      "sha256": "583011b1d0d2f487bcdc256ebd4d81aefba19075fef89ef043e9a73f6de3c17d"
+    },
+    {
+      "id": "featured-flame",
+      "label": "信息精选火焰",
+      "group": "header",
+      "file": "icons/header/featured-flame@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1830",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        57,
+        79
+      ],
+      "frame_box_px": [
+        571,
+        317,
+        14.65,
+        19.55
+      ],
+      "display_css_px_at_375": [
+        7.33,
+        9.78
+      ],
+      "sha256": "79295739488500ee260da6d6ae77a769ff815923b3ad947be80f74664d214973"
+    },
+    {
+      "id": "notice-pointer",
+      "label": "信息精选箭头",
+      "group": "header",
+      "file": "icons/header/notice-pointer@4x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=8502-1827",
+      "method": "figma_layer_png_4x",
+      "png_px": [
+        36,
+        64
+      ],
+      "frame_box_px": [
+        38,
+        377,
+        9.28,
+        18.57
+      ],
+      "display_css_px_at_375": [
+        4.64,
+        9.29
+      ],
+      "sha256": "f67d9f596d60998450455ab6415a01e2fc86eebdf2bc6113fceb95a2327d6066"
+    },
+    {
+      "id": "ranking-bestseller",
+      "label": "热销榜 TOP.1",
+      "group": "ranking",
+      "file": "icons/ranking/ranking-bestseller@1.5x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=1451-260",
+      "method": "figma_layer_png_1_5x",
+      "png_px": [
+        204,
+        204
+      ],
+      "frame_box_px": [
+        48,
+        2541,
+        136,
+        136
+      ],
+      "display_css_px_at_375": [
+        68,
+        68
+      ],
+      "sha256": "9c34d2f4be65958ea9aa0b5797188b98cb7c10db28738af14ffd20b158daa3bc",
+      "note": "徽章已含榜单标题与 TOP.1 字样。"
+    },
+    {
+      "id": "ranking-returns",
+      "label": "收益榜 TOP.1",
+      "group": "ranking",
+      "file": "icons/ranking/ranking-returns@1.5x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=1451-271",
+      "method": "figma_layer_png_1_5x",
+      "png_px": [
+        204,
+        204
+      ],
+      "frame_box_px": [
+        48,
+        2698,
+        136,
+        136
+      ],
+      "display_css_px_at_375": [
+        68,
+        68
+      ],
+      "sha256": "a90de88ab5267b81648c573a15cea9bc85d2f27efbdf65807e1416bf421bd3dc",
+      "note": "徽章已含榜单标题与 TOP.1 字样。"
+    },
+    {
+      "id": "ranking-investment",
+      "label": "定投榜 TOP.1",
+      "group": "ranking",
+      "file": "icons/ranking/ranking-investment@1.5x.png",
+      "source_figma": "https://www.figma.com/design/4uckCBF4HEkhbi4PAgerzV?node-id=1451-285",
+      "method": "figma_layer_png_1_5x",
+      "png_px": [
+        204,
+        204
+      ],
+      "frame_box_px": [
+        48,
+        2855,
+        136,
+        136
+      ],
+      "display_css_px_at_375": [
+        68,
+        68
+      ],
+      "sha256": "2919f7cc784e91f2a45022a3dfa2e3f59c34fbea9fd8c53aaaf0bee12db67e44",
+      "note": "徽章已含榜单标题与 TOP.1 字样。"
+    },
+    {
+      "id": "membership",
+      "label": "会员中心",
+      "group": "shortcut",
+      "file": "icons/shortcuts/membership@4x.png",
+      "source_reference": "references/shortcuts-default-earlier.png",
+      "source_capture_box_px": [
+        600,
+        341,
+        120,
+        120
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "9b868ef049bb820f432dfb78f036be3f09a46c960007f5165bfc065996302b2b",
+      "source_capture_size_px": [
+        1320,
+        2868
+      ]
+    },
+    {
+      "id": "target-invest",
+      "label": "目标投",
+      "group": "shortcut",
+      "file": "icons/shortcuts/target-invest@4x.png",
+      "source_reference": "references/shortcuts-default-earlier.png",
+      "source_capture_box_px": [
+        858,
+        341,
+        120,
+        120
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "f839bf15ebc94920c745d9d1f2382c10c3f46a60884de6322d2e23e7fd0292ea",
+      "source_capture_size_px": [
+        1320,
+        2868
+      ]
+    },
+    {
+      "id": "retirement",
+      "label": "养老专区",
+      "group": "shortcut",
+      "file": "icons/shortcuts/retirement@4x.png",
+      "source_reference": "references/shortcuts-default-earlier.png",
+      "source_capture_box_px": [
+        1115,
+        341,
+        120,
+        120
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "e7d04ea79d1a8376373467f8ba0e62268e59f12acd498a1eb546b39d84535822",
+      "source_capture_size_px": [
+        1320,
+        2868
+      ]
+    },
+    {
+      "id": "fund-advisory",
+      "label": "基金投顾",
+      "group": "shortcut",
+      "file": "icons/shortcuts/fund-advisory@4x.png",
+      "source_reference": "references/shortcuts-carousel-end-earlier.png",
+      "source_capture_box_px": [
+        343,
+        341,
+        120,
+        120
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "bc9390fc46425f7081fcf587303f27efc8d98c99eaab7c77cd449b0c931991db",
+      "source_capture_size_px": [
+        1320,
+        2868
+      ]
+    },
+    {
+      "id": "hot-badge",
+      "label": "Hot 角标",
+      "group": "shortcut-badge",
+      "file": "icons/shortcuts/hot-badge@4x.png",
+      "source_reference": "references/shortcuts-default-earlier.png",
+      "source_capture_box_px": [
+        660,
+        311,
+        90,
+        45
+      ],
+      "method": "approved_bitmap_extract",
+      "png_px": [
+        210,
+        105
+      ],
+      "display_css_px_at_375": [
+        26.25,
+        13.125
+      ],
+      "sha256": "eab3bd86cf925a95e3b461c5f25e5071337b9ad116f9ade4fa4921fa12481cd2",
+      "source_capture_size_px": [
+        1320,
+        2868
+      ]
+    },
+    {
+      "id": "membership-benefits",
+      "label": "会员中心",
+      "group": "shortcut",
+      "file": "icons/shortcuts/membership-benefits@4x.png",
+      "source_reference": "references/shortcuts-default.png",
+      "source_capture_size_px": [
+        1280,
+        2781
+      ],
+      "source_capture_box_px": [
+        582,
+        330,
+        116,
+        116
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "8f7e5133fd66a061975f379ae6c40170f006749449ec466e820963eb7e81847e"
+    },
+    {
+      "id": "cash-management-current",
+      "label": "活期通",
+      "group": "shortcut",
+      "file": "icons/shortcuts/cash-management-current@4x.png",
+      "source_reference": "references/shortcuts-carousel-middle.png",
+      "source_capture_size_px": [
+        1280,
+        2781
+      ],
+      "source_capture_box_px": [
+        82,
+        330,
+        116,
+        116
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "130c5ce006f6d956348f3e4df7b501b4514e6899e18752a515533976c43e1e70"
+    },
+    {
+      "id": "stable-investing",
+      "label": "追求稳健",
+      "group": "shortcut",
+      "file": "icons/shortcuts/stable-investing@4x.png",
+      "source_reference": "references/shortcuts-carousel-middle.png",
+      "source_capture_size_px": [
+        1280,
+        2781
+      ],
+      "source_capture_box_px": [
+        332,
+        330,
+        116,
+        116
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "f8622872d67141ff29c0ce350f8d8b75c1d00782f273618cc3a50600bd460ad5"
+    },
+    {
+      "id": "points-center",
+      "label": "积分中心",
+      "group": "shortcut",
+      "file": "icons/shortcuts/points-center@4x.png",
+      "source_reference": "references/shortcuts-carousel-middle.png",
+      "source_capture_size_px": [
+        1280,
+        2781
+      ],
+      "source_capture_box_px": [
+        582,
+        330,
+        116,
+        116
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "7982d15cda1a2f04d7fe1a4784eba97f22d4a86f54432ddcd1c39f4450012d29"
+    },
+    {
+      "id": "sip-club",
+      "label": "定投团专区",
+      "group": "shortcut",
+      "file": "icons/shortcuts/sip-club@4x.png",
+      "source_reference": "references/shortcuts-carousel-middle.png",
+      "source_capture_size_px": [
+        1280,
+        2781
+      ],
+      "source_capture_box_px": [
+        832,
+        330,
+        116,
+        116
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "d238b2b8b3cafae781145e01182ae0c94e12e0f570c76159156f6669af6ea178"
+    },
+    {
+      "id": "sip-zone",
+      "label": "定投专区",
+      "group": "shortcut",
+      "file": "icons/shortcuts/sip-zone@4x.png",
+      "source_reference": "references/shortcuts-carousel-middle.png",
+      "source_capture_size_px": [
+        1280,
+        2781
+      ],
+      "source_capture_box_px": [
+        1081,
+        330,
+        116,
+        116
+      ],
+      "method": "imagegen_bitmap_restoration",
+      "png_px": [
+        280,
+        280
+      ],
+      "display_css_px_at_375": [
+        35,
+        35
+      ],
+      "sha256": "6285245ab15b4f7f0b6218882563f1966d97e6a2c93ee1865cd2cd3caac2dd8e"
+    }
+  ],
+  "home_shortcuts_current": {
+    "source": "用户提供的三张新版截图，优先用于首页快捷入口的图案、分页和顺序。",
+    "source_capture_size_px": [
+      1280,
+      2781
+    ],
+    "reference_crop_origin_px": [
+      34,
+      299
+    ],
+    "shortcut_png_display_css_px_at_375": [
+      35,
+      35
+    ],
+    "default": {
+      "reference": "references/shortcuts-default.png",
+      "entries": [
+        {
+          "asset_id": "all-funds"
+        },
+        {
+          "asset_id": "watchlist"
+        },
+        {
+          "asset_id": "membership-benefits",
+          "badge_id": "hot-badge"
+        },
+        {
+          "asset_id": "target-invest",
+          "badge_id": "hot-badge"
+        },
+        {
+          "asset_id": "retirement"
+        }
+      ],
+      "observed_indicator_position": 1,
+      "observed_indicator_total": 3
+    },
+    "visible_carousel_end": {
+      "reference": "references/shortcuts-carousel-end.png",
+      "observed_indicator_position": 3,
+      "observed_indicator_total": 3,
+      "entries": [
+        {
+          "asset_id": "family-account"
+        },
+        {
+          "asset_id": "fund-advisory"
+        }
+      ]
+    },
+    "hot_badge": {
+      "asset_id": "hot-badge",
+      "display_offset_from_icon_css_px_at_375": [
+        17.5,
+        -8.75
+      ]
+    },
+    "earlier_design_only": [
+      "cash-management",
+      "rewards",
+      "membership"
+    ],
+    "total_entries": 12,
+    "carousel_middle": {
+      "reference": "references/shortcuts-carousel-middle.png",
+      "observed_indicator_position": 2,
+      "observed_indicator_total": 3,
+      "entries": [
+        {
+          "asset_id": "cash-management-current"
+        },
+        {
+          "asset_id": "stable-investing"
+        },
+        {
+          "asset_id": "points-center"
+        },
+        {
+          "asset_id": "sip-club"
+        },
+        {
+          "asset_id": "sip-zone"
+        }
+      ]
+    },
+    "page_order": [
+      "default",
+      "carousel_middle",
+      "visible_carousel_end"
+    ]
+  }
+}

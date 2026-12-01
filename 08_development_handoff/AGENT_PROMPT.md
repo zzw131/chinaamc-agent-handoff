@@ -3,10 +3,6 @@
 > 用法：把下面代码块整体复制给接手开发的 Agent，并将 `[任务描述]` 替换为具体任务。
 > 模板已包含资料读取路径、约束与验收方式，Agent 无需再自行摸索目录结构。
 
-## 当前项目重新还原
-
-新版首页与「管家」请直接复制 [最新版还原提示词](../design/guanjia/AI-STUDIO-PROMPT.md)，并让开发 Agent 读取 [管家画板清单](../design/guanjia/design-manifest.json) 与对应 PNG。以下模板用于实机采集资料范围。
-
 ## 模板正文
 
 ```text
@@ -18,7 +14,7 @@
 2. 08_development_handoff/DEVELOPMENT_GUIDE.md（资料使用方法）
 3. 08_development_handoff/ACCEPTANCE_CRITERIA.md（验收标准）
 4. MASTER_INDEX.json（21 个真实页面，唯一页面清单）
-5. 03_interactions/interactions.json（107 条真实交互，唯一交互数据源）
+5. 03_interactions/interactions.json（90 条真实交互，唯一交互数据源）
 6. 01_architecture/routes.json + page_graph.json + PAGE_RELATIONSHIPS.md（路由）
 7. 05_design_system/components.json（组件 C001-C010）
 8. 04_flows/FLOW_INDEX.md + business_flows.json + blocked_flows.md（流程与阻塞）

@@ -5,8 +5,8 @@
     "package": "com.chinaamc.MainActivityAMC",
     "version": "7.0.2"
   },
-  "generated_at": "2026-11-30",
-  "page_count": 23,
+  "generated_at": "2026-11-27",
+  "page_count": 21,
   "pages": [
     {
       "id": "P0001",
@@ -616,71 +616,6 @@
       "targets": [
         "P0004"
       ]
-    },
-    {
-      "id": "P0034",
-      "name": "基金详情",
-      "module": "基金",
-      "level": 3,
-      "type": "WebView (CommonWebActivity)",
-      "entry": "搜索结果-点击基金名称（非买入按钮）/ 全部基金/基金列表项",
-      "login": false,
-      "status": "captured",
-      "desc": "基金详情 H5（样本：华夏黄金ETF联接A 008701，指数型，中风险R3）：基金名称/代码、日涨跌幅、单位净值/累计净值、业绩走势图（本基金/业绩基准/沪深300）、业绩走势/单位净值/累计净值切换、时间区间（近1月~成立来）、基金历史业绩表、基金持仓资产分布；顶部 4 Tab（净值/业绩/规则/档案）。规则 Tab 含交易信息（买入/卖出流程、申购费率表）；档案 Tab 含基金档案（基金概况/公告/分红记录 3 子Tab）、基金经理卡片、在管基金。底部固定操作条（讨论区/加入自选/定投/申购）。注：此前 P0034 记为 blocked（需登录），本次实测从搜索结果点击基金名称可无登录进入完整详情页，故升级为 captured。",
-      "spec": "02_pages/P0034_基金详情/PAGE_SPEC.md",
-      "shots": [
-        "02_pages/P0034_基金详情/screenshots/P0034_基金详情_default_001.png"
-      ],
-      "states": [
-        "default",
-        "tab规则",
-        "tab档案",
-        "交易信息_费率规则",
-        "基金档案_基金概况",
-        "基金档案_公告",
-        "基金档案_分红记录"
-      ],
-      "priority": "P0",
-      "components": [
-        "C006",
-        "C007",
-        "C009",
-        "C010"
-      ],
-      "source": "P0021/P0007",
-      "targets": [
-        "P0041",
-        "P0004"
-      ]
-    },
-    {
-      "id": "P0041",
-      "name": "基金经理主页",
-      "module": "基金",
-      "level": 4,
-      "type": "WebView (CommonWebActivity)",
-      "entry": "基金详情-档案Tab-基金经理头像/姓名",
-      "login": false,
-      "status": "captured",
-      "desc": "基金经理主页 H5（样本：荣膺，华夏基金数量投资部总监）：顶部背景图、头像、姓名、职务、关注按钮、IP属地、现任所有基金资产总规模（1382.63亿元）、投资人数（348.9万）、个人简介（可展开）、Tab（动态/在管基金31）、在管基金列表（名称/代码/类型/涨跌幅）。",
-      "spec": "02_pages/P0041_基金经理主页/PAGE_SPEC.md",
-      "shots": [
-        "02_pages/P0041_基金经理主页/screenshots/P0041_基金经理主页_default_001.png"
-      ],
-      "states": [
-        "default",
-        "scroll"
-      ],
-      "priority": "P0",
-      "components": [
-        "C006",
-        "C009",
-        "C010"
-      ],
-      "source": "P0034",
-      "targets": [
-        "P0004"
-      ]
     }
   ],
   "pending_pages": [
@@ -791,10 +726,10 @@
     },
     {
       "id": "P0034",
-      "name": "基金详情（旧标记）",
+      "name": "基金详情",
       "module": "基金",
-      "status": "duplicate",
-      "note": "原判需登录 blocked；2026-11-30 实测从搜索结果点击基金名称可无登录进入完整 H5 详情，已采集，见 PAGES P0034"
+      "status": "blocked",
+      "note": "需登录账号，涉及真实资金展示，未验证"
     },
     {
       "id": "P0036",

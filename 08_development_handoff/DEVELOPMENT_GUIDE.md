@@ -3,10 +3,6 @@
 > 面向接手开发 Agent。所有事实以本工程内文件为准，**不要臆测未采集内容**。
 > 先读根目录 `AGENTS.md`，再读本指南。
 
-## 最新管家设计入口
-
-有 Figma 设计稿的「管家」页面按 [设计交接](../design/guanjia/README.md) 还原。P0002 首页使用 [750×3540 px 新版长稿](../design/guanjia/references/screens/home-and-follow/P0002-home.png) 和三张细节图。下面的 1080×2400 截图、坐标和布局记录对应既有实机采集。
-
 ## 0. 一句话原则
 
 截图定视觉、交互表定行为、路由表定跳转、组件表定复用、mock 数据定填充、标注「未验证/blocked」的内容只做占位与拦截提示。
@@ -27,7 +23,7 @@
 
 ## 2. 如何查交互
 
-1. 唯一数据源：`03_interactions/interactions.json`（107 条）。
+1. 唯一数据源：`03_interactions/interactions.json`（90 条）。
 2. 字段含义：`id`、`page`、`name`、`type`（单击/输入/滑动）、`cond`（触发条件）、`result`（结果）、`target`（目标 page_id）、`verified`（是否验证）、`bounds`（热区，`[left,top][right,bottom]`）。
 3. 按页面过滤：`[i for i in interactions if i['page']=='P0002']`。
 4. 页面视角：读 `02_pages/<页面>/PAGE_SPEC.md` 第 5 节「交互清单」，已按页面整理好。

@@ -166,21 +166,5 @@
     "entry": "首页顶部 Banner 点击",
     "path": "02_pages/P0037_稳健理财H5/PAGE_SPEC.md",
     "login_required": false
-  },
-  {
-    "page_id": "P0034",
-    "name": "基金详情",
-    "type": "WebView (CommonWebActivity)",
-    "entry": "搜索结果-点击基金名称（非买入按钮）/ 全部基金/基金列表项",
-    "path": "02_pages/P0034_基金详情/PAGE_SPEC.md",
-    "login_required": false
-  },
-  {
-    "page_id": "P0041",
-    "name": "基金经理主页",
-    "type": "WebView (CommonWebActivity)",
-    "entry": "基金详情-档案Tab-基金经理头像/姓名",
-    "path": "02_pages/P0041_基金经理主页/PAGE_SPEC.md",
-    "login_required": false
   }
 ]

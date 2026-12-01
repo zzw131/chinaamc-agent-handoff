@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-deep: #B11214;
+    --brand-vivid: #E31B23;
+    --brand-warm: #CD7172;
+    --market-up: #EE3F33;
+    --market-down: #24AB27;
+    --market-flat: #8A8F99;
+    --heat-strong: #BD0100;
+    --heat-medium: #E21515;
+    --heat-light: #ED4141;
+    --surface-page-home: #F8F8F8;
+    --surface-page-mine: #F6F7F8;
+    --text-primary: #16171C;
+    --text-secondary: #666666;
+    --text-tertiary: #B6BCC2;
+  }
+
+  body {
+    font-family: "Barlow", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-num {
+  font-family: "Barlow", "Inter", "Noto Sans SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: -0.01em;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Homepage 会员中心 (多重权益 -> 重磅刷新 -> 皇冠V) 9s 3-state looping icon */
+@keyframes member-state1-red {
+  0%, 21% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  27%, 93% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  98%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes member-white-expand {
+  0%, 20% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  28%, 92% {
+    transform: scale(1.65);
+    opacity: 1;
+  }
+  97% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+  98%, 100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes member-state2-text {
+  0%, 24% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  29%, 50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  55%, 100% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+}
+
+@keyframes member-state2-sheen {
+  0%, 31% {
+    transform: translateX(-145%) skewX(-24deg);
+    opacity: 0;
+  }
+  34% {
+    opacity: 0.95;
+  }
+  45% {
+    transform: translateX(155%) skewX(-24deg);
+    opacity: 0.95;
+  }
+  48%, 100% {
+    transform: translateX(155%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes member-state3-crown {
+  0%, 52% {
+    opacity: 0;
+    transform: scale(0.6) translateY(3px);
+  }
+  57% {
+    opacity: 1;
+    transform: scale(1.08) translateY(-0.5px);
+  }
+  60%, 91% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  96%, 100% {
+    opacity: 0;
+    transform: scale(0.78) translateY(1px);
+  }
+}
+
+@keyframes member-state3-sheen {
+  0%, 66% {
+    transform: translateX(-145%) skewX(-24deg);
+    opacity: 0;
+  }
+  69% {
+    opacity: 0.85;
+  }
+  80% {
+    transform: translateX(155%) skewX(-24deg);
+    opacity: 0.85;
+  }
+  83%, 100% {
+    transform: translateX(155%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.member-anim-s1 {
+  animation: member-state1-red 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.member-anim-white {
+  animation: member-white-expand 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.member-anim-s2 {
+  animation: member-state2-text 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.member-anim-s2-sheen {
+  animation: member-state2-sheen 9s ease-in-out infinite;
+}
+
+.member-anim-s3 {
+  animation: member-state3-crown 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.member-anim-s3-sheen {
+  animation: member-state3-sheen 9s ease-in-out infinite;
+}
+

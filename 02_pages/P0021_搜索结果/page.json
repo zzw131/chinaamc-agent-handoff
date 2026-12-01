@@ -15,18 +15,12 @@
       "02_pages/P0021_搜索结果/screenshots/P0021_搜索结果_default_001.png",
       "02_pages/P0021_搜索结果/screenshots/P0021_搜索结果_scroll_001.png"
     ],
-    "states": [
-      "02_pages/P0021_搜索结果/states/P0021_资讯详情_default_001.png",
-      "02_pages/P0021_搜索结果/states/P0021_资讯详情_scroll_001.png"
-    ],
+    "states": [],
     "annotations": [
       "02_pages/P0021_搜索结果/annotations/P0021_交互标注_default_001.png"
     ],
     "recordings": [],
-    "xml": [
-      "02_pages/P0021_搜索结果/states/P0021_资讯详情_default_001.xml",
-      "02_pages/P0021_搜索结果/states/P0021_资讯详情_scroll_001.xml"
-    ]
+    "xml": []
   },
   "states": [
     "default",
@@ -47,7 +41,6 @@
     "P0021-I002",
     "P0021-I003",
     "P0021-I004",
-    "P0021-I005",
-    "P0021-I006"
+    "P0021-I005"
   ]
 }
