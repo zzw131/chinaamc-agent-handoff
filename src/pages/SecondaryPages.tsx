@@ -15,11 +15,11 @@ import {
   X,
 } from 'lucide-react';
 import { NavActions } from '../types';
-import xiaoxiaAvatar from '../assets/images/manager_live_avatar_1_1796020411248.jpg';
-import managerMaleAvatar from '../assets/images/manager_live_avatar_2_1796020411698.jpg';
-import managerFemaleAvatar from '../assets/images/manager_live_avatar_3_1796020413849.jpg';
-import managerYoungMaleAvatar from '../assets/images/manager_avatar_male_young_1796021861522.jpg';
-import managerStudioFemaleAvatar from '../assets/images/manager_avatar_female_studio_1796021861995.jpg';
+import xiaoxiaAvatar from '../assets/images/manager_live_avatar_1_1796020411248.webp';
+import managerMaleAvatar from '../assets/images/manager_live_avatar_2_1796020411698.webp';
+import managerFemaleAvatar from '../assets/images/manager_live_avatar_3_1796020413849.webp';
+import managerYoungMaleAvatar from '../assets/images/manager_avatar_male_young_1796021861522.webp';
+import managerStudioFemaleAvatar from '../assets/images/manager_avatar_female_studio_1796021861995.webp';
 
 /* ============================================================================
  * 1. FUND_TRADING_RULES: 交易信息（费率、买入卖出规则）

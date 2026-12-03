@@ -84,7 +84,7 @@ export const MyWatchlistPage: React.FC<{ nav: NavActions }> = ({ nav }) => {
 
             <button
               type="button"
-              onClick={() => nav.navigate('P0020')}
+              onClick={() => nav.navigate('WATCHLIST_ADD_FUND')}
               className="mt-9 h-[44px] px-7 rounded-full bg-white border border-[#DE282E] flex items-center justify-center gap-2 text-[#DE282E] text-[15.5px] font-normal active:bg-[#FFF5F5] transition-colors cursor-pointer"
             >
               <span className="w-[18px] h-[18px] rounded-full border border-[#DE282E] flex items-center justify-center">
@@ -160,7 +160,7 @@ export const MyWatchlistPage: React.FC<{ nav: NavActions }> = ({ nav }) => {
             <div className="pt-2 flex justify-center">
               <button
                 type="button"
-                onClick={() => nav.navigate('P0020')}
+                onClick={() => nav.navigate('WATCHLIST_ADD_FUND')}
                 className="h-[40px] px-6 rounded-full bg-white border border-[#DE282E] flex items-center justify-center gap-1.5 text-[#DE282E] text-[14px] active:bg-[#FFF5F5] cursor-pointer"
               >
                 <span className="w-[16px] h-[16px] rounded-full border border-[#DE282E] flex items-center justify-center">

@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "AlimamaShuHeiTi";
+  src: url("https://cdn.jsdelivr.net/npm/@fontpkg/alimama-shu-hei-ti/AlimamaShuHeiTi-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --brand-deep: #B11214;
@@ -174,3 +182,198 @@
   animation: member-state3-sheen 9s ease-in-out infinite;
 }
 
+/* Member Center CTA glossy sweep light (按钮扫光效果) */
+@keyframes member-btn-sweep {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  42% {
+    transform: translateX(340%) skewX(-24deg);
+    opacity: 1;
+  }
+  48%, 100% {
+    transform: translateX(340%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.member-btn-sheen {
+  animation: member-btn-sweep 2.6s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+
+/* Member card subtle metallic sheen */
+@keyframes member-card-sweep {
+  0%, 15% {
+    transform: translateX(-150%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  52% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0.9;
+  }
+  60%, 100% {
+    transform: translateX(260%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.member-card-sheen {
+  animation: member-card-sweep 4.6s ease-in-out infinite;
+}
+
+/* Ambient sparkle pulse for Platinum / Diamond / Gold hero backdrop */
+@keyframes member-sparkle-twinkle {
+  0%, 100% {
+    opacity: 0.22;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.member-sparkle {
+  animation: member-sparkle-twinkle 3.2s ease-in-out infinite;
+}
+
+/* Gentle bell float on Member Push Settings banner */
+@keyframes member-bell-float {
+  0%, 100% {
+    transform: rotate(-6deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(6deg) translateY(-1.5px);
+  }
+}
+
+.member-bell-wiggle {
+  animation: member-bell-float 2.8s ease-in-out infinite;
+}
+
+/* Gentle vertical bobbing float for Pension Zone 养老咨询 pill */
+@keyframes pension-consult-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pension-consult-float {
+  animation: pension-consult-bob 2.8s ease-in-out infinite;
+}
+
+/* Tactile Like Button Micro-Animations */
+@keyframes like-thumb-spring {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  22% {
+    transform: scale(0.76) rotate(8deg);
+  }
+  56% {
+    transform: scale(1.38) rotate(-14deg);
+  }
+  80% {
+    transform: scale(0.94) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes like-ring-expand {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+@keyframes like-spark-burst {
+  0% {
+    transform: rotate(var(--spark-angle, 0deg)) translateY(0px) scale(0.5);
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--spark-angle, 0deg)) translateY(-14px) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes like-plus-float {
+  0% {
+    transform: translate(-50%, 2px) scale(0.75);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, -6px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -18px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes like-count-bump {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-2px) scale(1.16);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.like-thumb-pop {
+  animation: like-thumb-spring 420ms cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+}
+
+.like-burst-ring {
+  animation: like-ring-expand 440ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.like-spark-dot {
+  animation: like-spark-burst 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.like-plus-one {
+  animation: like-plus-float 540ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.like-count-bump {
+  animation: like-count-bump 300ms cubic-bezier(0.18, 0.89, 0.32, 1.28) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .member-btn-sheen,
+  .member-card-sheen,
+  .member-sparkle,
+  .member-bell-wiggle,
+  .pension-consult-float,
+  .like-thumb-pop,
+  .like-burst-ring,
+  .like-spark-dot,
+  .like-plus-one,
+  .like-count-bump {
+    animation: none;
+  }
+}

@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, Info, RotateCw, X } from 'lucide-react';
 import { NavActions } from '../types';
 import { ChinaAmcLogo } from '../components/AppChrome';
-import lionDetectiveImg from '../assets/images/lion_detective_icon_1796020408565.jpg';
-import pointsUserAvatarImg from '../assets/images/points_user_avatar_1796020412710.jpg';
+import lionDetectiveImg from '../assets/images/lion_detective_icon_1796020408565.webp';
+import pointsUserAvatarImg from '../assets/images/points_user_avatar_1796020412710.webp';
 
 interface RewardItem {
   id: string;
@@ -29,25 +29,18 @@ const CHECKIN_DAYS = [
   { day: 5, reward: 3, label: '+3' },
 ];
 
-/* Custom ChinaAMC Heritage Loading Screen (Upgrading simple blue 97% loader) */
+/* Minimal Official ChinaAMC Loading Screen */
 const ChinaAmcPointsLoader: React.FC<{
   progress: number;
   onBack: () => void;
 }> = ({ progress, onBack }) => {
-  const radius = 50;
+  const radius = 36;
   const circumference = 2 * Math.PI * radius;
   const strokeOffset = circumference * (1 - progress / 100);
 
-  const stageLabel =
-    progress < 38
-      ? '正在连接华夏基金会员权益中心…'
-      : progress < 76
-      ? '正在同步您的成长值与可用积分…'
-      : '权益礼遇已就绪，即将进入…';
-
   return (
-    <div className="h-full w-full flex flex-col overflow-hidden bg-[#B81416]">
-      {/* Consistent Red Top Bar */}
+    <div className="h-full w-full flex flex-col overflow-hidden bg-white">
+      {/* Consistent Single Red Top Bar */}
       <header className="h-[44px] bg-[#E31C23] px-2 flex items-center justify-between text-white shrink-0">
         <button
           type="button"
@@ -61,121 +54,42 @@ const ChinaAmcPointsLoader: React.FC<{
         <div className="w-10" />
       </header>
 
-      {/* Branded ChinaAMC Crimson-Gold Loading Canvas */}
-      <div
-        className="relative flex-1 flex flex-col items-center justify-center px-6 overflow-hidden select-none"
-        style={{
-          background:
-            'radial-gradient(circle at 50% 38%, #E62F24 0%, #C4181A 52%, #8F0D11 100%)',
-        }}
-      >
-        {/* Subtle Architectural Seal Rings Background */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 360 360"
-          className="pointer-events-none absolute w-[350px] h-[350px] opacity-[0.14]"
-        >
-          <circle cx="180" cy="180" r="168" stroke="#F8D89B" strokeWidth="1" fill="none" strokeDasharray="4 6" />
-          <circle cx="180" cy="180" r="132" stroke="#F8D89B" strokeWidth="0.9" fill="none" />
-          <circle cx="180" cy="180" r="96" stroke="#F8D89B" strokeWidth="0.7" fill="none" strokeDasharray="2 5" />
-          {/* Traditional subtle diamond compass ticks */}
-          <path d="M180 12V30M180 330V348M12 180H30M330 180H348" stroke="#F8D89B" strokeWidth="1.2" />
-        </svg>
-
-        {/* Central Animated Emblem + Gilded Circular Progress Gauge */}
-        <div className="relative w-[134px] h-[134px] flex items-center justify-center">
-          {/* Outer Soft Golden Aura */}
-          <div
-            className="absolute inset-1 rounded-full opacity-30"
-            style={{
-              background: 'radial-gradient(circle, rgba(255,222,158,0.65) 0%, rgba(255,222,158,0) 72%)',
-            }}
-          />
-
-          {/* Progress Ring SVG */}
-          <svg width="134" height="134" viewBox="0 0 134 134" className="absolute inset-0 -rotate-90">
-            <defs>
-              <linearGradient id="chinaamc-gold-ring" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#FFF0C4" />
-                <stop offset="50%" stopColor="#F4C76E" />
-                <stop offset="100%" stopColor="#D99B38" />
-              </linearGradient>
-            </defs>
+      {/* Clean Minimal Brand Loading Canvas */}
+      <div className="flex-1 flex flex-col items-center justify-center px-6 pb-12 select-none bg-white">
+        <div className="relative w-[84px] h-[84px] flex items-center justify-center">
+          <svg
+            width="84"
+            height="84"
+            viewBox="0 0 84 84"
+            className="absolute inset-0 -rotate-90"
+            aria-hidden="true"
+          >
             <circle
-              cx="67"
-              cy="67"
-              r={radius}
-              fill="rgba(128, 12, 16, 0.32)"
-              stroke="rgba(255, 229, 180, 0.22)"
-              strokeWidth="3.5"
-            />
-            <circle
-              cx="67"
-              cy="67"
+              cx="42"
+              cy="42"
               r={radius}
               fill="none"
-              stroke="url(#chinaamc-gold-ring)"
-              strokeWidth="4"
+              stroke="#F2F3F5"
+              strokeWidth="3"
+            />
+            <circle
+              cx="42"
+              cy="42"
+              r={radius}
+              fill="none"
+              stroke="#E31C23"
+              strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={circumference}
               strokeDashoffset={strokeOffset}
               style={{ transition: 'stroke-dashoffset 80ms linear' }}
             />
           </svg>
-
-          {/* Orbiting Gold Coin Accent */}
-          <div
-            className="absolute inset-0"
-            style={{
-              transform: `rotate(${progress * 3.6}deg)`,
-              transition: 'transform 80ms linear',
-            }}
-          >
-            <span className="absolute top-[11px] left-1/2 -translate-x-1/2 w-[10px] h-[10px] rounded-full bg-[#FFF2C9] shadow-[0_0_10px_#FFD67C]" />
-          </div>
-
-          {/* Center ChinaAMC Mark */}
-          <div className="relative z-10 w-[78px] h-[78px] rounded-full bg-gradient-to-b from-[#D51F1F] to-[#A60F14] border border-[#F8D89B]/45 shadow-[0_8px_22px_rgba(68,4,8,0.4)] flex flex-col items-center justify-center">
-            <ChinaAmcLogo size={42} inverted />
-          </div>
+          <ChinaAmcLogo size={42} />
         </div>
 
-        {/* Brand Lockup */}
-        <div className="mt-6 text-center">
-          <div className="text-[19px] font-medium text-white tracking-[0.06em]">
-            华夏基金 · 积分中心
-          </div>
-          <div className="mt-1.5 text-[12px] text-[#FCE2B3]/90 tracking-[0.22em]">
-            为信任奉献回报
-          </div>
-        </div>
-
-        {/* Live Percentage + Refined Gold Progress Track */}
-        <div className="mt-7 w-[210px] flex flex-col items-center">
-          <div className="font-num text-[32px] font-light text-white leading-none tracking-tight">
-            {progress}
-            <span className="text-[16px] text-[#F9D99B] ml-0.5">%</span>
-          </div>
-
-          <div className="mt-3 w-full h-[3.5px] rounded-full bg-white/18 overflow-hidden">
-            <div
-              className="h-full rounded-full"
-              style={{
-                width: `${progress}%`,
-                background: 'linear-gradient(90deg, #F6CF7E 0%, #FFF1C9 100%)',
-                transition: 'width 80ms linear',
-              }}
-            />
-          </div>
-
-          <p className="mt-2.5 text-[11.5px] text-white/75 tracking-wide">{stageLabel}</p>
-        </div>
-
-        {/* Bottom Subtle Heritage Signature */}
-        <div className="absolute bottom-7 flex items-center gap-2 text-[10.5px] text-[#FCE2B3]/65 tracking-[0.14em]">
-          <span>CHINAAMC</span>
-          <span>·</span>
-          <span>会员礼遇专属通道</span>
+        <div className="mt-4 text-[13px] text-[#666A73] font-num tracking-wide">
+          正在加载 <span className="text-[#E31C23] font-medium">{progress}%</span>
         </div>
       </div>
     </div>
@@ -307,7 +221,7 @@ export const PointsCenterPage: React.FC<{ nav: NavActions }> = ({ nav }) => {
 
   return (
     <div className="relative h-full w-full flex flex-col bg-[#F6F7F9] overflow-hidden">
-      {/* Top Red System App Header */}
+      {/* Single Unified Red Header (< 积分中心 Refresh) */}
       <header className="h-[44px] bg-[#E31C23] px-2 flex items-center justify-between text-white shrink-0">
         <button
           type="button"
@@ -318,41 +232,27 @@ export const PointsCenterPage: React.FC<{ nav: NavActions }> = ({ nav }) => {
           <ChevronLeft className="w-[22px] h-[22px]" strokeWidth={1.8} />
         </button>
         <h1 className="text-[16px] font-medium tracking-tight">积分中心</h1>
-        <div className="w-10" />
+        <button
+          type="button"
+          onClick={() => setReloadNonce((n) => n + 1)}
+          aria-label="刷新积分中心"
+          className="w-10 h-10 flex items-center justify-center active:opacity-70 cursor-pointer"
+        >
+          <RotateCw className="w-[17px] h-[17px]" strokeWidth={1.8} />
+        </button>
       </header>
 
       {/* Main Scrollable Content */}
       <div className="flex-1 overflow-y-auto no-scrollbar bg-[#F6F7F9]">
-        {/* Crimson-Vermilion Hero Section matching 图6 1:1 */}
+        {/* Seamless Crimson Hero Section */}
         <div
           className="text-white pb-6"
           style={{
-            background: 'linear-gradient(180deg, #EC3B27 0%, #E12A1F 68%, #D8231D 100%)',
+            background: 'linear-gradient(180deg, #E31C23 0%, #E12A1F 60%, #D8231D 100%)',
           }}
         >
-          {/* H5 Sub-Header Row (< 积分中心 Refresh) */}
-          <div className="px-2.5 h-[40px] flex items-center justify-between">
-            <button
-              type="button"
-              onClick={nav.goBack}
-              aria-label="返回"
-              className="w-9 h-9 flex items-center justify-center active:opacity-70 cursor-pointer"
-            >
-              <ChevronLeft className="w-[19px] h-[19px]" strokeWidth={1.8} />
-            </button>
-            <span className="text-[15.5px] font-medium">积分中心</span>
-            <button
-              type="button"
-              onClick={() => setReloadNonce((n) => n + 1)}
-              aria-label="刷新积分中心"
-              className="w-9 h-9 flex items-center justify-center active:opacity-70 cursor-pointer"
-            >
-              <RotateCw className="w-[17px] h-[17px]" strokeWidth={1.8} />
-            </button>
-          </div>
-
           {/* User Profile & Growth / Detail Row */}
-          <div className="px-4 pt-2 flex items-center justify-between gap-2">
+          <div className="px-4 pt-3 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={pointsUserAvatarImg}

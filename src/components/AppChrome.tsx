@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { NavActions, PageId } from '../types';
-import liveAvatar1 from '../assets/images/manager_live_avatar_1_1796020411248.jpg';
-import liveAvatar2 from '../assets/images/manager_live_avatar_2_1796020411698.jpg';
-import liveAvatar3 from '../assets/images/manager_live_avatar_3_1796020413849.jpg';
+import liveAvatar1 from '../assets/images/manager_live_avatar_1_1796020411248.webp';
+import liveAvatar2 from '../assets/images/manager_live_avatar_2_1796020411698.webp';
+import liveAvatar3 from '../assets/images/manager_live_avatar_3_1796020413849.webp';
+import chinaAmcEmblemRed from '../assets/images/chinaamc_emblem_red.webp';
 
 const LIVE_MANAGER_AVATARS = [liveAvatar1, liveAvatar2, liveAvatar3];
 
@@ -17,14 +18,17 @@ export const IosStatusBar: React.FC<{
   darkContent?: boolean;
   bgClassName: string;
   viewportWidth: 375 | 390;
-}> = ({ darkContent = false, bgClassName, viewportWidth }) => {
+  overlay?: boolean;
+}> = ({ darkContent = false, bgClassName, viewportWidth, overlay = false }) => {
   const heightClass = viewportWidth === 375 ? 'h-[44px]' : 'h-[47px]';
   const fillColor = darkContent ? '#000000' : '#FFFFFF';
 
   return (
     <div
       aria-label="iOS 系统状态栏"
-      className={`hidden lg:flex ${heightClass} w-full px-[24px] items-center justify-between shrink-0 select-none transition-[height] duration-200 ${bgClassName}`}
+      className={`hidden lg:flex ${heightClass} w-full px-[24px] items-center justify-between shrink-0 select-none transition-[height] duration-200 ${
+        overlay ? 'absolute top-0 left-0 right-0 z-40 pointer-events-none bg-transparent' : bgClassName
+      }`}
       style={{
         fontFamily:
           '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif',
@@ -106,7 +110,7 @@ export const IosHomeIndicator: React.FC<{ dark?: boolean }> = ({ dark = false })
   <div
     aria-hidden="true"
     className={`hidden lg:flex h-[34px] items-end justify-center pb-[8px] shrink-0 select-none ${
-      dark ? 'bg-[#12141E]' : 'bg-white'
+      dark ? 'bg-[#0E0F12]' : 'bg-white'
     }`}
   >
     <div
@@ -121,30 +125,15 @@ export const ChinaAmcLogo: React.FC<{ size?: number; inverted?: boolean }> = ({
   size = 28,
   inverted = false,
 }) => (
-  <svg
+  <img
+    src={chinaAmcEmblemRed}
+    alt="华夏基金标志"
     width={size}
     height={size}
-    viewBox="0 0 40 40"
-    fill="none"
-    aria-label="华夏基金标志"
-    className="shrink-0"
-  >
-    <circle
-      cx="20"
-      cy="20"
-      r="16.5"
-      stroke={inverted ? '#FFFFFF' : '#B11214'}
-      strokeWidth="3.2"
-      strokeDasharray="86 14"
-      strokeLinecap="round"
-    />
-    <path
-      d="M20 9.5L29.5 27H10.5L20 9.5Z"
-      fill={inverted ? '#FFFFFF' : '#B11214'}
-    />
-    <line x1="14.5" y1="21.5" x2="25.5" y2="21.5" stroke={inverted ? '#1A1C26' : '#FFFFFF'} strokeWidth="1.6" />
-    <line x1="12.5" y1="24.6" x2="27.5" y2="24.6" stroke={inverted ? '#1A1C26' : '#FFFFFF'} strokeWidth="1.6" />
-  </svg>
+    draggable={false}
+    style={{ width: size, height: size }}
+    className={`shrink-0 object-contain select-none ${inverted ? 'brightness-0 invert' : ''}`}
+  />
 );
 
 export const TopHeader: React.FC<{

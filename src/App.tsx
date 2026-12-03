@@ -6,7 +6,7 @@ import {
   RotateCcw,
   ShieldCheck,
 } from 'lucide-react';
-import { NavActions, PageId, RouteEntry, WatchlistFundItem } from './types';
+import { MemberTier, NavActions, PageId, RouteEntry, WatchlistFundItem } from './types';
 import { BUSINESS_FLOWS, PAGES_META } from './data/appData';
 import {
   P0001SplashAgreement,
@@ -21,11 +21,15 @@ import {
   P0022IndexDetail,
 } from './pages/FundAndMarketPages';
 import {
-  P0011MemberCenter,
   P0012TargetInvest,
   P0013PensionZone,
   P0037SteadyWealthH5,
 } from './pages/ActivityPages';
+import {
+  MemberPushSettingsPage,
+  P0011MemberCenter,
+  getMemberStatusBarBg,
+} from './pages/MemberCenterPage';
 import {
   P0004Login,
   P0033Register,
@@ -54,6 +58,8 @@ import {
   QaDetailPage,
 } from './pages/SecondaryPages';
 import { MyWatchlistPage } from './pages/MyWatchlistPage';
+import { FundAdvisoryPage } from './pages/FundAdvisoryPage';
+import { WatchlistFundPickerPage } from './pages/WatchlistFundPickerPage';
 
 interface ToastState {
   message: string;
@@ -73,6 +79,19 @@ export function App() {
     }
   });
   const [watchlist, setWatchlist] = useState<WatchlistFundItem[]>([]);
+  const [memberTier, setMemberTier] = useState<MemberTier>('platinum');
+  const [memberCertified, setMemberCertified] = useState(false);
+  const [memberPopupDismissed, setMemberPopupDismissed] = useState(false);
+  const [memberPushBannerDismissed, setMemberPushBannerDismissed] = useState(false);
+  const [memberPushEnabled, setMemberPushEnabled] = useState(false);
+
+  const handleMemberCertify = useCallback(() => {
+    setMemberCertified(true);
+    setMemberTier('gold');
+    setMemberPopupDismissed(true);
+    setMemberPushBannerDismissed(false);
+    setToast({ message: '身份认证成功，欢迎加入华夏基金会员中心', variant: 'default' });
+  }, []);
 
   const isLoggedIn = userName !== null;
   const currentRoute = stack[stack.length - 1];
@@ -208,6 +227,42 @@ export function App() {
           status: 'captured' as const,
           loginRequired: false,
           verifiedCount: 2,
+          unverifiedCount: 0,
+        }
+      : currentRoute.pageId === 'WATCHLIST_ADD_FUND'
+      ? {
+          id: 'WATCHLIST_ADD_FUND' as const,
+          name: '添加自选基金',
+          module: '基金',
+          level: 3,
+          type: '原生 Activity',
+          status: 'captured' as const,
+          loginRequired: false,
+          verifiedCount: 3,
+          unverifiedCount: 0,
+        }
+      : currentRoute.pageId === 'MEMBER_PUSH_SETTINGS'
+      ? {
+          id: 'MEMBER_PUSH_SETTINGS' as const,
+          name: '会员中心推送设置',
+          module: '会员',
+          level: 3,
+          type: '原生 Activity',
+          status: 'captured' as const,
+          loginRequired: false,
+          verifiedCount: 1,
+          unverifiedCount: 0,
+        }
+      : currentRoute.pageId === 'FUND_ADVISORY'
+      ? {
+          id: 'FUND_ADVISORY' as const,
+          name: '基金投顾',
+          module: '基金',
+          level: 2,
+          type: 'WebView (H5)',
+          status: 'captured' as const,
+          loginRequired: false,
+          verifiedCount: 1,
           unverifiedCount: 0,
         }
       : {
@@ -370,11 +425,24 @@ export function App() {
       case 'P0007':
         return <P0007AllFunds nav={nav} />;
       case 'P0011':
-        return <P0011MemberCenter nav={nav} />;
+        return (
+          <P0011MemberCenter
+            nav={nav}
+            activeTier={memberTier}
+            setActiveTier={setMemberTier}
+            isCertified={memberCertified}
+            onCertify={handleMemberCertify}
+            popupDismissed={memberPopupDismissed}
+            setPopupDismissed={setMemberPopupDismissed}
+            pushBannerDismissed={memberPushBannerDismissed}
+            setPushBannerDismissed={setMemberPushBannerDismissed}
+            viewportWidth={viewportWidth}
+          />
+        );
       case 'P0012':
         return <P0012TargetInvest nav={nav} />;
       case 'P0013':
-        return <P0013PensionZone nav={nav} />;
+        return <P0013PensionZone nav={nav} viewportWidth={viewportWidth} />;
       case 'P0020':
         return <P0020Search nav={nav} />;
       case 'P0021':
@@ -448,13 +516,24 @@ export function App() {
         );
       case 'MY_WATCHLIST':
         return <MyWatchlistPage nav={nav} />;
+      case 'WATCHLIST_ADD_FUND':
+        return <WatchlistFundPickerPage nav={nav} />;
+      case 'MEMBER_PUSH_SETTINGS':
+        return (
+          <MemberPushSettingsPage
+            nav={nav}
+            enabled={memberPushEnabled}
+            setEnabled={setMemberPushEnabled}
+          />
+        );
+      case 'FUND_ADVISORY':
+        return <FundAdvisoryPage nav={nav} />;
     }
   };
 
   const statusBarDark =
     currentRoute.pageId === 'P0002' ||
     currentRoute.pageId === 'P0011' ||
-    currentRoute.pageId === 'P0013' ||
     currentRoute.pageId === 'P0024' ||
     currentRoute.pageId === 'P0029' ||
     currentRoute.pageId === 'P0030' ||
@@ -463,23 +542,26 @@ export function App() {
     currentRoute.pageId === 'ASSETS' ||
     currentRoute.pageId === 'FUND_DETAIL' ||
     currentRoute.pageId === 'ARTICLE_DETAIL' ||
-    currentRoute.pageId === 'MESSAGE_CENTER';
+    currentRoute.pageId === 'MESSAGE_CENTER' ||
+    currentRoute.pageId === 'FUND_ADVISORY';
 
   const statusBarBg =
     currentRoute.pageId === 'P0002'
       ? 'bg-[#FF4D42] text-white'
       : currentRoute.pageId === 'POINTS_CENTER'
       ? 'bg-[#E31C23] text-white'
+      : currentRoute.pageId === 'FUND_ADVISORY'
+      ? 'bg-[#E01E26] text-white'
       : currentRoute.pageId === 'ASSETS'
       ? 'bg-[#DE1920] text-white'
       : currentRoute.pageId === 'FUND_DETAIL'
-      ? 'bg-[#CC3731] text-white'
+      ? 'bg-[#DC1D26] text-white'
       : currentRoute.pageId === 'ARTICLE_DETAIL'
       ? 'bg-[#E1252C] text-white'
       : currentRoute.pageId === 'MESSAGE_CENTER'
       ? 'bg-[#DE3142] text-white'
       : currentRoute.pageId === 'P0011'
-      ? 'bg-[#12141E] text-white'
+      ? getMemberStatusBarBg(memberTier)
       : currentRoute.pageId === 'P0013'
       ? 'bg-[#DF401C] text-white'
       : currentRoute.pageId === 'P0001'
@@ -512,6 +594,7 @@ export function App() {
             darkContent={!statusBarDark}
             bgClassName={statusBarBg}
             viewportWidth={viewportWidth}
+            overlay={currentRoute.pageId === 'P0011' || currentRoute.pageId === 'P0013'}
           />
 
           {/* Active Page Surface */}
@@ -522,7 +605,9 @@ export function App() {
             {toast && (
               <div
                 role="status"
-                className={`absolute left-4 right-4 bottom-16 z-50 px-3.5 py-2.5 rounded-xl text-[12px] leading-snug shadow-lg text-center ${
+                className={`absolute left-4 right-4 z-50 px-3.5 py-2.5 rounded-xl text-[12px] leading-snug shadow-lg text-center ${
+                  currentRoute.pageId === 'P0011' ? 'top-14 lg:top-[96px]' : 'bottom-16'
+                } ${
                   toast.variant === 'safety'
                     ? 'bg-[#2B1617]/95 text-[#FFE7E7] border border-[#E31B23]/40'
                     : toast.variant === 'unverified'
@@ -537,6 +622,12 @@ export function App() {
 
           {/* Apple iOS HIG Home Indicator (34px bottom safe area) */}
           <IosHomeIndicator dark={currentRoute.pageId === 'P0011'} />
+
+          {/* Full-frame Portal Mount for Seamless Bottom Sheets & Overlays */}
+          <div
+            id="app-viewport-portal"
+            className="pointer-events-none absolute inset-0 z-50 overflow-hidden"
+          />
         </div>
 
         {/* Desktop Companion Directory & Flow Explorer (hidden on mobile screens) */}

@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { ChevronRight, MessageSquareText, ThumbsUp, X } from 'lucide-react';
 import { NavActions } from '../types';
 import { BottomNavBar } from '../components/AppChrome';
-import xiaoxiaAvatar from '../assets/images/manager_live_avatar_1_1796020411248.jpg';
-import managerMaleAvatar from '../assets/images/manager_live_avatar_2_1796020411698.jpg';
-import managerFemaleAvatar from '../assets/images/manager_live_avatar_3_1796020413849.jpg';
-import managerYoungMaleAvatar from '../assets/images/manager_avatar_male_young_1796021861522.jpg';
-import managerStudioFemaleAvatar from '../assets/images/manager_avatar_female_studio_1796021861995.jpg';
+import xiaoxiaAvatar from '../assets/images/manager_live_avatar_1_1796020411248.webp';
+import managerMaleAvatar from '../assets/images/manager_live_avatar_2_1796020411698.webp';
+import managerFemaleAvatar from '../assets/images/manager_live_avatar_3_1796020413849.webp';
+import managerYoungMaleAvatar from '../assets/images/manager_avatar_male_young_1796021861522.webp';
+import managerStudioFemaleAvatar from '../assets/images/manager_avatar_female_studio_1796021861995.webp';
 
 const QA_CATEGORIES = ['新能源', '消费', '医药', '精选', '科技', '红利', '半导体', '更多'] as const;
 
@@ -216,6 +216,7 @@ export const ManagerTalkPage: React.FC<{ nav: NavActions }> = ({ nav }) => {
   const [activeCategory, setActiveCategory] = useState<string>('新能源');
   const [expandedQaIds, setExpandedQaIds] = useState<Record<string, boolean>>({});
   const [likedQaIds, setLikedQaIds] = useState<Record<string, boolean>>({});
+  const [qaLikeBurst, setQaLikeBurst] = useState<Record<string, number>>({});
   const [followedAuthors, setFollowedAuthors] = useState<Record<string, boolean>>({});
   const [expandedPostIds, setExpandedPostIds] = useState<Record<string, boolean>>({});
   const [likedFollowPostIds, setLikedFollowPostIds] = useState<Record<string, boolean>>({});
@@ -560,15 +561,62 @@ export const ManagerTalkPage: React.FC<{ nav: NavActions }> = ({ nav }) => {
 
                             <button
                               type="button"
-                              onClick={() =>
-                                setLikedQaIds((prev) => ({ ...prev, [qa.id]: !prev[qa.id] }))
-                              }
-                              className={`flex items-center gap-1 font-num text-[12px] cursor-pointer transition-colors ${
+                              onClick={() => {
+                                const nextLiked = !likedQaIds[qa.id];
+                                setLikedQaIds((prev) => ({ ...prev, [qa.id]: nextLiked }));
+                                if (nextLiked) {
+                                  setQaLikeBurst((prev) => ({
+                                    ...prev,
+                                    [qa.id]: (prev[qa.id] || 0) + 1,
+                                  }));
+                                }
+                              }}
+                              className={`relative flex items-center gap-1 font-num text-[12px] cursor-pointer transition-colors active:scale-95 ${
                                 isLiked ? 'text-[#E52831]' : 'text-[#8E9198]'
                               }`}
                             >
-                              <span>{qa.likes + (isLiked ? 1 : 0)}</span>
-                              <ThumbsUp className="w-3.5 h-3.5" strokeWidth={1.6} />
+                              <span
+                                key={isLiked ? `cnt-${qaLikeBurst[qa.id] || 0}` : 'cnt-off'}
+                                className={isLiked && qaLikeBurst[qa.id] ? 'like-count-bump font-medium' : ''}
+                              >
+                                {qa.likes + (isLiked ? 1 : 0)}
+                              </span>
+                              <span className="relative inline-flex items-center justify-center w-[16px] h-[16px]">
+                                {isLiked && qaLikeBurst[qa.id] ? (
+                                  <span
+                                    key={`burst-${qaLikeBurst[qa.id]}`}
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                                  >
+                                    <span className="like-burst-ring absolute w-[16px] h-[16px] rounded-full border-[1.5px] border-[#E52831]" />
+                                    {[0, 60, 120, 180, 240, 300].map((angle, idx) => (
+                                      <span
+                                        key={angle}
+                                        className={`like-spark-dot absolute w-[3.5px] h-[3.5px] rounded-full ${
+                                          idx % 2 === 0 ? 'bg-[#E52831]' : 'bg-[#FF9F43]'
+                                        }`}
+                                        style={
+                                          {
+                                            '--spark-angle': `${angle}deg`,
+                                          } as React.CSSProperties
+                                        }
+                                      />
+                                    ))}
+                                    <span className="like-plus-one absolute -top-[4px] left-1/2 text-[10px] font-bold text-[#E52831] leading-none whitespace-nowrap">
+                                      +1
+                                    </span>
+                                  </span>
+                                ) : null}
+                                <ThumbsUp
+                                  key={isLiked ? `thumb-${qaLikeBurst[qa.id] || 0}` : 'thumb-off'}
+                                  className={`w-3.5 h-3.5 transition-colors ${
+                                    isLiked
+                                      ? 'fill-[#E52831] text-[#E52831] like-thumb-pop'
+                                      : ''
+                                  }`}
+                                  strokeWidth={1.6}
+                                />
+                              </span>
                             </button>
                           </div>
                         </div>

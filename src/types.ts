@@ -31,7 +31,12 @@ export type PageId =
   | 'ARTICLE_DETAIL'
   | 'MESSAGE_CENTER'
   | 'QA_DETAIL'
-  | 'MY_WATCHLIST';
+  | 'MY_WATCHLIST'
+  | 'WATCHLIST_ADD_FUND'
+  | 'MEMBER_PUSH_SETTINGS'
+  | 'FUND_ADVISORY';
+
+export type MemberTier = 'gold' | 'platinum' | 'diamond';
 
 export interface RouteEntry {
   pageId: PageId;

@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { NavActions } from '../types';
 import { BottomNavBar } from '../components/AppChrome';
-import memberWelfareBanner from '../assets/images/mine_member_welfare_banner_1796017446796.jpg';
+import memberWelfareBanner from '../assets/images/mine_member_welfare_banner_1796017446796.webp';
 
 const CHANNEL_OPTIONS = ['全渠道', '华夏直销', '代销渠道'] as const;
 
@@ -403,7 +403,7 @@ export const AssetsPage: React.FC<{ nav: NavActions }> = ({ nav }) => {
             <img
               src={memberWelfareBanner}
               alt="华夏基金会员专享 京东E卡、打车券等多重权益 每月可领"
-              className="w-full h-[76px] object-cover object-center block"
+              className="w-full h-auto block"
             />
           </button>
         </div>

@@ -28,9 +28,9 @@ import {
   MAJOR_INDICES,
   MARKET_CATEGORIES,
 } from '../data/appData';
-import coreDividendInfographic from '../assets/images/core_dividend_infographic_1796007834815.jpg';
-import coreA500Infographic from '../assets/images/core_a500_infographic_1796007833800.jpg';
-import mineWelfareBanner from '../assets/images/mine_member_welfare_banner_1796017446796.jpg';
+import coreDividendInfographic from '../assets/images/core_dividend_infographic_1796007834815.webp';
+import coreA500Infographic from '../assets/images/core_a500_infographic_1796007833800.webp';
+import mineWelfareBanner from '../assets/images/mine_member_welfare_banner_1796017446796.webp';
 
 /* ============================================================================
  * P0001 启动与隐私协议
@@ -199,21 +199,21 @@ const FIGMA_HOME_THEMES: FigmaThemeTab[] = [
 const FIGMA_POPULAR_RANKS = [
   {
     badge: '热销榜TOP.1',
-    badgeSrc: '/assets/ui/icons/ranking/ranking-bestseller@1.5x.png',
+    badgeSrc: '/assets/ui/icons/ranking/ranking-bestseller@1.5x.webp',
     fundName: '华夏惠利货币A',
     metricLabel: '最高七日年化',
     metricValue: '+126.03%',
   },
   {
     badge: '收益榜TOP.1',
-    badgeSrc: '/assets/ui/icons/ranking/ranking-returns@1.5x.png',
+    badgeSrc: '/assets/ui/icons/ranking/ranking-returns@1.5x.webp',
     fundName: '华夏中证动漫游戏ETF发起式联...',
     metricLabel: '最高七日年化',
     metricValue: '+126.03%',
   },
   {
     badge: '定投榜TOP.1',
-    badgeSrc: '/assets/ui/icons/ranking/ranking-investment@1.5x.png',
+    badgeSrc: '/assets/ui/icons/ranking/ranking-investment@1.5x.webp',
     fundName: '华夏回报混合A',
     metricLabel: '最高七日年化',
     metricValue: '+126.03%',
@@ -274,19 +274,19 @@ interface HomeCampaignBanner {
 const HOME_CAMPAIGN_BANNERS: HomeCampaignBanner[] = [
   {
     id: 'sip-ai',
-    src: '/assets/home/campaign-banner-new.png',
+    src: '/assets/home/campaign-banner-1.webp',
     alt: '精选定投基金 AI+量化策略加持，优化长期持有体验',
     targetPage: 'P0037',
   },
   {
     id: 'new-launch',
-    src: '/assets/aistudio/image_4262d8cb.png',
+    src: '/assets/home/campaign-banner-2.webp',
     alt: '新发优选 聚焦优质新发产品 洞察策略亮点，把握配置机会',
     targetPage: 'P0007',
   },
   {
     id: 'pension-tax',
-    src: '/assets/aistudio/image_ca7546c1.png',
+    src: '/assets/home/campaign-banner-3.webp',
     alt: '参与个人养老金 享税收优惠',
     targetPage: 'P0013',
   },
@@ -296,7 +296,7 @@ const MembershipAnimatedIcon: React.FC = () => (
   <div className="relative w-[35px] h-[35px] rounded-[9.5px] overflow-hidden bg-gradient-to-br from-[#F4363A] via-[#DF1820] to-[#C20E15] shadow-[0_2px_6px_rgba(181,14,21,0.16)] select-none pointer-events-none">
     {/* State 1: Original 多重权益 red icon */}
     <img
-      src="/assets/ui/icons/shortcuts/membership-benefits@4x.png"
+      src="/assets/ui/icons/shortcuts/membership-benefits@4x.webp"
       alt="会员中心"
       draggable={false}
       className="member-anim-s1 absolute inset-0 w-full h-full object-cover"
@@ -681,72 +681,67 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
     [
       {
         label: '全部基金',
-        src: '/assets/ui/icons/shortcuts/all-funds@4x.png',
+        src: '/assets/ui/icons/shortcuts/all-funds@4x.webp',
         onClick: () => nav.navigate('P0007'),
       },
       {
         label: '我的自选',
-        src: '/assets/ui/icons/shortcuts/watchlist@4x.png',
+        src: '/assets/ui/icons/shortcuts/watchlist@4x.webp',
         onClick: () => nav.navigate('MY_WATCHLIST'),
       },
       {
         label: '会员中心',
-        src: '/assets/ui/icons/shortcuts/membership-benefits@4x.png',
+        src: '/assets/ui/icons/shortcuts/membership-benefits@4x.webp',
         customIcon: <MembershipAnimatedIcon />,
         hasHotBadge: true,
         onClick: () => nav.navigate('P0011'),
       },
       {
         label: '目标投',
-        src: '/assets/ui/icons/shortcuts/target-invest@4x.png',
+        src: '/assets/ui/icons/shortcuts/target-invest@4x.webp',
         hasHotBadge: true,
         onClick: () => nav.navigate('P0012'),
       },
       {
         label: '养老专区',
-        src: '/assets/ui/icons/shortcuts/retirement@4x.png',
+        src: '/assets/ui/icons/shortcuts/retirement@4x.webp',
         onClick: () => nav.navigate('P0013'),
       },
     ],
-    // Page 2 (carousel_middle: 5 entries)
+    // Page 2 (5 entries)
     [
       {
         label: '活期通',
-        src: '/assets/ui/icons/shortcuts/cash-management-current@4x.png',
+        src: '/assets/ui/icons/shortcuts/cash-management-current@4x.webp',
         onClick: () => nav.navigate('P0037'),
       },
       {
         label: '追求稳健',
-        src: '/assets/ui/icons/shortcuts/stable-investing@4x.png',
+        src: '/assets/ui/icons/shortcuts/stable-investing@4x.webp',
         onClick: () => nav.navigate('P0037'),
       },
       {
         label: '积分中心',
-        src: '/assets/ui/icons/shortcuts/points-center@4x.png',
+        src: '/assets/ui/icons/shortcuts/points-center@4x.webp',
         onClick: () => nav.navigate('POINTS_CENTER'),
       },
       {
-        label: '定投团专区',
-        src: '/assets/ui/icons/shortcuts/sip-club@4x.png',
-        onClick: () => nav.navigate('P0037'),
-      },
-      {
         label: '定投专区',
-        src: '/assets/ui/icons/shortcuts/sip-zone@4x.png',
+        src: '/assets/ui/icons/shortcuts/sip-zone@4x.webp',
         onClick: () => nav.navigate('P0012'),
       },
-    ],
-    // Page 3 (visible_carousel_end: 2 entries, left-aligned with 3 empty slots)
-    [
       {
         label: '亲子账户',
-        src: '/assets/ui/icons/shortcuts/family-account@4x.png',
+        src: '/assets/ui/icons/shortcuts/family-account@4x.webp',
         onClick: () => nav.triggerLoginGate('查看亲子账户需先登录账号（模拟安全拦截）'),
       },
+    ],
+    // Page 3 (1 entry, left-aligned)
+    [
       {
         label: '基金投顾',
-        src: '/assets/ui/icons/shortcuts/fund-advisory@4x.png',
-        onClick: () => nav.showToast('基金投顾专区（未验证交互）', 'unverified'),
+        src: '/assets/ui/icons/shortcuts/fund-advisory@4x.webp',
+        onClick: () => nav.navigate('FUND_ADVISORY'),
       },
     ],
   ];
@@ -877,7 +872,7 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
               className="w-[30px] h-[30px] flex items-center justify-center shrink-0 active:opacity-80 cursor-pointer"
             >
               <img
-                src="/assets/ui/icons/header/message-button@4x.png"
+                src="/assets/ui/icons/header/message-button@4x.webp"
                 alt="消息"
                 className="w-[30px] h-[30px] object-contain"
               />
@@ -890,7 +885,7 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
             >
               <span className="text-[13px] font-normal tracking-wide truncate">北证50</span>
               <img
-                src="/assets/ui/icons/header/search-glyph@4x.png"
+                src="/assets/ui/icons/header/search-glyph@4x.webp"
                 alt=""
                 aria-hidden="true"
                 className="w-[15px] h-[15px] object-contain shrink-0"
@@ -945,7 +940,7 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
                         )}
                         {entry.hasHotBadge && (
                           <img
-                            src="/assets/ui/icons/shortcuts/hot-badge@4x.png"
+                            src="/assets/ui/icons/shortcuts/hot-badge@4x.webp"
                             alt="Hot"
                             draggable={false}
                             className="absolute left-[17.5px] -top-[8.75px] w-[26.25px] h-[13.125px] object-contain pointer-events-none select-none z-10"
@@ -981,7 +976,7 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
           <div className="mx-3 mt-4 relative">
             {/* Overlapping Manager Character PNG (37.62 x 52.3 CSS px at 375px viewport) */}
             <img
-              src="/assets/ui/characters/manager-home@4x.png"
+              src="/assets/ui/characters/manager-home@4x.webp"
               alt="华夏基金管家经理形象"
               className="absolute -top-[18px] left-[22px] z-10 w-[37.62px] h-[52.3px] object-contain pointer-events-none select-none"
             />
@@ -994,7 +989,7 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
                 className="absolute top-0 right-0 z-10 h-[26px] pl-3 pr-2.5 bg-gradient-to-r from-[#FFDFDE] to-[#FFD3D2] rounded-bl-[12px] flex items-center gap-1 text-[11px] font-medium text-[#E4403A] cursor-pointer active:opacity-80"
               >
                 <img
-                  src="/assets/ui/icons/header/featured-flame@4x.png"
+                  src="/assets/ui/icons/header/featured-flame@4x.webp"
                   alt=""
                   aria-hidden="true"
                   className="w-[7.33px] h-[9.78px] object-contain shrink-0"
@@ -1020,7 +1015,7 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
                   className="w-full flex items-center gap-1.5 text-left cursor-pointer active:opacity-85"
                 >
                   <img
-                    src="/assets/ui/icons/header/notice-pointer@4x.png"
+                    src="/assets/ui/icons/header/notice-pointer@4x.webp"
                     alt=""
                     aria-hidden="true"
                     className="w-[4.64px] h-[9.29px] object-contain shrink-0"
@@ -1442,7 +1437,7 @@ export const P0002Home: React.FC<{ nav: NavActions }> = ({ nav }) => {
         {/* 7. 品牌数据区 Card (03-bottom.png + Official footer-brand.png) */}
         <section className="mx-3 mt-3 mb-2 rounded-[12px] bg-white px-3.5 py-5 text-center">
           <img
-            src="/assets/home/footer-brand.png"
+            src="/assets/home/footer-brand.webp"
             alt="华夏基金 CHINA ASSET MANAGEMENT"
             className="h-[34px] w-auto mx-auto object-contain"
           />
